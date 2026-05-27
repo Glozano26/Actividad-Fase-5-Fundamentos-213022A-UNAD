@@ -1,0 +1,53 @@
+# =====================================================================
+# Fundamentos de Programacion (213022) - Fase 5 - Evaluacion Final POA
+# Problema 1: Evaluacion del nivel de compromiso de sesiones de clientes
+# =====================================================================
+#
+# La matriz almacena, por cada sesion:
+#   [ID Cliente, Duracion (segundos), Eventos Clics]
+#
+# Reglas de negocio:
+#   - "Alto"  : Duracion > 180s  Y  Clics > 8
+#   - "Bajo"  : Duracion < 60s   O  Clics < 3
+#   - "Medio" : cualquier otro caso
+# =====================================================================
+ 
+ 
+sesiones = [
+    [101, 200, 10],   # duracion alta y muchos clics  -> Alto
+    [102,  45,  5],   # duracion menor a 60s          -> Bajo
+    [103, 120,  6],   # caso intermedio               -> Medio
+    [104, 300, 15],   # duracion y clics altos        -> Alto
+    [105,  90,  2],   # menos de 3 clics              -> Bajo
+    [106, 150,  9],   # caso intermedio               -> Medio
+]
+ 
+ 
+def clasificar_compromiso(duracion, clics):
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+    else:
+        return "Medio"
+ 
+ 
+print("=" * 45)
+print("   INFORME DE COMPROMISO POR SESION")
+print("=" * 45)
+print("ID Cliente".ljust(15) + "Clasificacion")
+print("-" * 45)
+ 
+for sesion in sesiones:
+    id_cliente = sesion[0]   
+    duracion   = sesion[1]   
+    clics      = sesion[2]   
+ 
+    
+    nivel = clasificar_compromiso(duracion, clics)
+ 
+    # Mostramos el ID y su clasificacion final
+    print(str(id_cliente).ljust(15) + nivel)
+ 
+print("=" * 45)
+ 
